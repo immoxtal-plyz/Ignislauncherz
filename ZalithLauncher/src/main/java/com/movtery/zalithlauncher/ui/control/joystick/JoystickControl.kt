@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -63,9 +62,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.movtery.layer_controller.data.DefaultJoystickStyle
 import com.movtery.layer_controller.data.loadFromFile
-import com.movtery.layer_controller.data.saveToFile
+import com.movtery.layer_controller.layout.JoystickDirection
 import com.movtery.layer_controller.observable.ObservableJoystickStyle
-import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.utils.logging.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -96,91 +94,6 @@ suspend fun loadJoystickStyle(
     } else null
 
     return ObservableJoystickStyle(style ?: DefaultJoystickStyle)
-}
-
-/**
- * 保存启动器默认的摇杆样式
- */
-suspend fun saveJoystickStyle(
-    path: File,
-    style: ObservableJoystickStyle,
-    onFailed: (Throwable) -> Unit,
-    onSuccess: suspend () -> Unit = {}
-) {
-    val styleFile = File(path, JSON_FILE_NAME)
-    runCatching {
-        withContext(Dispatchers.IO) {
-            saveToFile(style.pack(), styleFile)
-        }
-    }.onFailure {
-        onFailed(it)
-    }.onSuccess {
-        onSuccess()
-    }
-}
-
-/**
- * 根据可观察的摇杆样式对象一键设置样式的移动摇杆控件
- * @param isDarkTheme 是否处于暗色模式中，用于选择样式
- * @param style 可观察的摇杆样式
- * @param size 组件整体大小
- * @param deadZoneRatio 死区范围，作为半分比，根据组件整体大小计算
- * @param lockThreshold 前进锁判定范围（在组件的外部，正上方），作为百分比，根据组件整体大小计算
- * @param onDirectionChanged 当摇杆的方向变更时，使用这个函数回调
- * @param canLock 是否可以进行前进锁
- * @param onCanLock 当遥感可以进行前进锁定时，或者不能进行前进锁定时，使用这个函数回调
- * @param onLock 当摇杆触发前进锁，或者离开锁定状态时，使用这个函数回调
- */
-@Composable
-fun StyleableJoystick(
-    modifier: Modifier = Modifier,
-    isDarkTheme: Boolean = isLauncherInDarkTheme(),
-    style: ObservableJoystickStyle,
-    size: Dp = 120.dp,
-    @FloatRange(from = 0.0, to = 1.0)
-    deadZoneRatio: Float = 0.5f,
-    @FloatRange(from = 0.0, to = 1.0)
-    lockThreshold: Float = 0.3f,
-    onDirectionChanged: (JoystickDirection) -> Unit = {},
-    canLock: Boolean = true,
-    onCanLock: (Boolean) -> Unit = {},
-    onLock: (Boolean) -> Unit = {}
-) {
-    val theme = if (isDarkTheme) style.darkStyle else style.lightStyle
-
-    val backgroundShape = remember(theme.backgroundShape) {
-        RoundedCornerShape(percent = theme.backgroundShape)
-    }
-
-    val joystickShape = remember(theme.joystickShape) {
-        RoundedCornerShape(percent = theme.joystickShape)
-    }
-
-    val borderWidthRatio = remember(theme.borderWidthRatio) {
-        (theme.borderWidthRatio.toFloat() / 100f).coerceIn(0.0f, 0.5f)
-    }
-
-    Joystick(
-        modifier = modifier,
-        alpha = theme.alpha,
-        backgroundColor = theme.backgroundColor,
-        joystickColor = theme.joystickColor,
-        joystickCanLockColor = theme.joystickCanLockColor,
-        joystickLockedColor = theme.joystickLockedColor,
-        lockMarkColor = theme.lockMarkColor,
-        borderColor = theme.borderColor,
-        borderWidthRatio = borderWidthRatio,
-        backgroundShape = backgroundShape,
-        joystickShape = joystickShape,
-        size = size,
-        joystickSize = theme.joystickSize,
-        deadZoneRatio = deadZoneRatio,
-        lockThreshold = lockThreshold,
-        onDirectionChanged = onDirectionChanged,
-        canLock = canLock,
-        onCanLock = onCanLock,
-        onLock = onLock
-    )
 }
 
 /**
