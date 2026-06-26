@@ -575,6 +575,82 @@ private val verdantDawnDark = darkColorScheme(
     surfaceContainerHighest = surfaceContainerHighestDark.verdantDawn,
 )
 
+private val foxClientLight = lightColorScheme(
+    primary = Color.White,
+    onPrimary = Color.Black,
+    primaryContainer = Color(0xFF1F1F1F),
+    onPrimaryContainer = Color.White,
+    secondary = Color(0xFFB0B0B0),
+    onSecondary = Color.Black,
+    secondaryContainer = Color(0xFF262626),
+    onSecondaryContainer = Color.White,
+    tertiary = Color(0xFF8A8A8A),
+    onTertiary = Color.Black,
+    tertiaryContainer = Color(0xFF2B2B2B),
+    onTertiaryContainer = Color.White,
+    error = Color(0xFFFF5F5F),
+    onError = Color.Black,
+    errorContainer = Color(0xFF8B0000),
+    onErrorContainer = Color.White,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color(0xFF121212),
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF1F1F1F),
+    onSurfaceVariant = Color(0xFFB0B0B0),
+    outline = Color(0xFF8A8A8A),
+    outlineVariant = Color(0xFF5A5A5A),
+    scrim = Color(0xFF000000),
+    inverseSurface = Color.White,
+    inverseOnSurface = Color.Black,
+    inversePrimary = Color(0xFFAAAAAA),
+    surfaceDim = Color(0xFF060606),
+    surfaceBright = Color(0xFF262626),
+    surfaceContainerLowest = Color(0xFF080808),
+    surfaceContainerLow = Color(0xFF0F0F0F),
+    surfaceContainer = Color(0xFF141414),
+    surfaceContainerHigh = Color(0xFF1A1A1A),
+    surfaceContainerHighest = Color(0xFF1F1F1F)
+)
+
+private val foxClientDark = darkColorScheme(
+    primary = Color(0xFFEEEEEE),
+    onPrimary = Color.Black,
+    primaryContainer = Color(0xFF1F1F1F),
+    onPrimaryContainer = Color.White,
+    secondary = Color(0xFFBDBDBD),
+    onSecondary = Color.Black,
+    secondaryContainer = Color(0xFF242424),
+    onSecondaryContainer = Color.White,
+    tertiary = Color(0xFF9E9E9E),
+    onTertiary = Color.Black,
+    tertiaryContainer = Color(0xFF2C2C2C),
+    onTertiaryContainer = Color.White,
+    error = Color(0xFFFF6B6B),
+    onError = Color.Black,
+    errorContainer = Color(0xFF8B0000),
+    onErrorContainer = Color.White,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color(0xFF121212),
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF1E1E1E),
+    onSurfaceVariant = Color(0xFFBDBDBD),
+    outline = Color(0xFF8A8A8A),
+    outlineVariant = Color(0xFF5A5A5A),
+    scrim = Color(0xFF000000),
+    inverseSurface = Color.White,
+    inverseOnSurface = Color.Black,
+    inversePrimary = Color(0xFFB3B3B3),
+    surfaceDim = Color(0xFF040404),
+    surfaceBright = Color(0xFF202020),
+    surfaceContainerLowest = Color(0xFF060606),
+    surfaceContainerLow = Color(0xFF0E0E0E),
+    surfaceContainer = Color(0xFF141414),
+    surfaceContainerHigh = Color(0xFF1C1C1C),
+    surfaceContainerHighest = Color(0xFF242424)
+)
+
 @SuppressLint("RestrictedApi")
 private fun customLight(color: Color): ColorScheme {
     val hct = Hct.fromInt(color.toArgb())
@@ -775,35 +851,7 @@ fun ZalithLauncherTheme(
     val context = LocalContext.current
 
     val targetColorScheme = remember(darkTheme, dynamicColor, colorTheme, customColor) {
-        when {
-            dynamicColor && colorTheme == ColorThemeType.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            }
-
-            darkTheme -> when (colorTheme) {
-                ColorThemeType.EMBERMIRE -> embermireDark
-                ColorThemeType.VELVET_ROSE -> velvetRoseDark
-                ColorThemeType.MISTWAVE -> mistwaveDark
-                ColorThemeType.GLACIER -> glacierDark
-                ColorThemeType.VERDANTFIELD -> verdantFieldDark
-                ColorThemeType.URBAN_ASH -> urbanAshDark
-                ColorThemeType.VERDANT_DAWN -> verdantDawnDark
-                ColorThemeType.CUSTOM -> customDark(customColor)
-                else -> embermireDark
-            }
-
-            else -> when (colorTheme) {
-                ColorThemeType.EMBERMIRE -> embermireLight
-                ColorThemeType.VELVET_ROSE -> velvetRoseLight
-                ColorThemeType.MISTWAVE -> mistwaveLight
-                ColorThemeType.GLACIER -> glacierLight
-                ColorThemeType.VERDANTFIELD -> verdantFieldLight
-                ColorThemeType.URBAN_ASH -> urbanAshLight
-                ColorThemeType.VERDANT_DAWN -> verdantDawnLight
-                ColorThemeType.CUSTOM -> customLight(customColor)
-                else -> embermireLight
-            }
-        }
+        if (darkTheme) foxClientDark else foxClientLight
     }
 
     val animatedColorScheme = animateColorScheme(targetColorScheme)
